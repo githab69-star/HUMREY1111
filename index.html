@@ -1,0 +1,967 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUMREY | Чоловічий манікюр та педикюр</title>
+  <meta name="description" content="HUMREY - преміальний чоловічий догляд: манікюр, педикюр, SPA та догляд за шкірою рук і стоп.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class='brand' href='#home'>HUMREY</a>
+    <nav class="nav">
+      <a href="#about">Про салон</a>
+      <a href="#team">Команда</a>
+      <a href="#services">Послуги</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#contact">Контакти</a>
+    </nav>
+    <div class="auth-buttons">
+      <button type="button" class='button button-secondary' id="loginTrigger">Вхід</button>
+      <button type="button" class='button button-secondary' id="registerTrigger">Реєстрація</button>
+      <span class="user-badge hidden" id="userBadge"></span>
+      <button type="button" class='button button-secondary hidden' id="logoutButton">Вийти</button>
+      <a class='button button-outline' href='booking.html'>Записатися</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="auto" poster="images/hero-poster.jpg">
+        <source src="https://cdn.coverr.co/videos/coverr-handsome-man-getting-manicure-4546/1080p.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="hero-scene" aria-hidden="true">
+        <span class="shape shape-1"></span>
+        <span class="shape shape-2"></span>
+        <span class="shape shape-3"></span>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">Чоловічий догляд</p>
+        <h1>HUMREY - стильний манікюр і педикюр</h1>
+        <p class="hero-text">Преміальний салон для чоловіків, які цінують якість, чистоту та впевненість у кожній деталі.</p>
+        <div class="hero-actions">
+          <a class='button button-primary' href='booking.html'>Записатися</a>
+          <button type="button" class="button button-secondary" id="openPriceModal">Послуги</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-header">
+        <span>Про салон</span>
+        <h2>Преміальний догляд для чоловіків</h2>
+      </div>
+      <div class="about-grid">
+        <p>HUMREY - це чоловічий салон краси, де манікюр та педикюр перетворюються на частину стилю та догляду. Ми дбаємо про чистоту, комфорт і точність на кожному етапі.</p>
+        <div class="about-cards">
+          <div class="info-card">
+            <h3>Чистота та професіоналізм</h3>
+            <p>Стерильні інструменти, дбайливий підхід і ретельність у кожній процедурі.</p>
+          </div>
+          <div class="info-card">
+            <h3>Комфорт і конфіденційність</h3>
+            <p>Стриманий інтер'єр, усамітнена атмосфера та обслуговування без зайвого шуму.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team" id="team">
+      <div class="section-header">
+        <span>Команда</span>
+        <h2>Майстри чоловічого догляду</h2>
+        <p class="section-copy">Ольга та Марина працюють з чоловічими руками, щоб кожен запис був стильним, ретельним та швидким.</p>
+      </div>
+      <div class="team-grid">
+        <article class="team-card">
+          <div class="team-avatar">
+            <img src="images/olgamaster.png" alt="Ольга">
+          </div>
+          <h3>Ольга</h3>
+          <p>Майстер нігтьового сервісу / чоловічий манікюр</p>
+        </article>
+        <article class="team-card">
+          <div class="team-avatar">
+            <img src="images/MarinaMaster.png" alt="Марина">
+          </div>
+          <h3>Марина</h3>
+          <p>Майстер нігтьового сервісу / чоловічий педикюр</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section price-list" id="services">
+      <div class="section-header">
+        <span>Послуги</span>
+        <h2>Усі послуги з прайс-листа</h2>
+      </div>
+      <div class="price-card">
+        <div class="price-category">
+          <h3>Manicure + Pedicure</h3>
+          <button type="button" class="price-row price-row-button" data-service="Parallel"><span>Parallel</span><strong>2000 UAH</strong></button>
+        </div>
+
+        <div class="price-category">
+          <h3>Manicure</h3>
+          <button type="button" class="price-row price-row-button" data-service="Манікюр Standard"><span>Манікюр Standard</span><strong>900 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="Манікюр SPA"><span>Манікюр SPA</span><strong>1400 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="SPA догляд для рук"><span>SPA догляд для рук</span><strong>500 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="Частковий манікюр"><span>Частковий манікюр</span><strong>500 UAH</strong></button>
+        </div>
+
+        <div class="price-category">
+          <h3>Pedicure</h3>
+          <button type="button" class="price-row price-row-button" data-service="Педикюр Standard"><span>Педикюр Standard</span><strong>1100 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="Педикюр SPA"><span>Педикюр SPA</span><strong>1700 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="SPA догляд для ніг"><span>SPA догляд для ніг</span><strong>600 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="Частковий педикюр"><span>Частковий педикюр</span><strong>600 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="Педикюр подологічний"><span>Педикюр подологічний</span><strong>1550 UAH</strong></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section advantages">
+      <div class="section-header">
+        <span>Переваги</span>
+        <h2>Чому обирають HUMREY</h2>
+      </div>
+      <div class="advantages-grid">
+        <div class="advantage-item">
+          <h3>Тільки для чоловіків</h3>
+          <p>Послуги та атмосфера створені саме для чоловічої естетики і стилю.</p>
+        </div>
+        <div class="advantage-item">
+          <h3>Преміальні матеріали</h3>
+          <p>Професійні засоби, якісні інструменти та увага до деталей.</p>
+        </div>
+        <div class="advantage-item">
+          <h3>Сучасний інтер'єр</h3>
+          <p>Чорні, графітові та металеві акценти для стриманого, мужнього стилю.</p>
+        </div>
+        <div class="advantage-item">
+          <h3>Конфіденційність</h3>
+          <p>Особистий простір, де клієнт почувається зручно і розслаблено.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery">
+      <div class="section-header">
+        <span>Галерея</span>
+        <h2>Стильний манікюр у кожній деталі</h2>
+        <p class="section-copy">Доглянуті руки та акуратні нігті - це перше враження, яке говорить за вас.</p>
+      </div>
+      <div class="gallery-wrapper">
+        <a class="gallery-nav gallery-nav--prev" href="#gallery-item-1" aria-label="Перейти до першої фотографії">‹</a>
+        <div class="gallery-slider" aria-label="Слайдер фотографій">
+          <div class="gallery-item" id="gallery-item-1">
+            <img src="images/gallery-1.jpg" alt="Чоловічий манікюр">
+          </div>
+          <div class="gallery-item" id="gallery-item-2">
+            <img src="images/gallery-2.jpg" alt="Педикюр у салоні">
+          </div>
+          <div class="gallery-item" id="gallery-item-3">
+            <img src="images/gallery-3.webp" alt="Доглянуті руки">
+          </div>
+          <div class="gallery-item" id="gallery-item-4">
+            <img src="images/gallery-4.jpg" alt="Салонний сервіс">
+          </div>
+          <div class="gallery-item" id="gallery-item-5">
+            <img src="images/gallery-5.jpg" alt="Стильний догляд">
+          </div>
+        </div>
+        <a class="gallery-nav gallery-nav--next" href="#gallery-item-5" aria-label="Перейти до останньої фотографії">›</a>
+      </div>
+    </section>
+
+    <section class="section testimonials">
+      <div class="section-header">
+        <span>Відгуки</span>
+        <h2>Лаконічно, чітко, без зайвого</h2>
+      </div>
+      <div class="testimonial-wrapper">
+        <a class="testimonial-nav testimonial-nav--prev" href="#testimonial-1" aria-label="Перейти до першого відгуку">‹</a>
+        <div class="testimonial-slider" aria-label="Слайдер відгуків">
+          <article class="testimonial-card" id="testimonial-1">
+            <p>«Швидко, акуратно і без зайвого шуму. Тут точно знають, як доглядати чоловічі руки.»</p>
+            <span>- Олексій, керівник</span>
+          </article>
+          <article class="testimonial-card" id="testimonial-2">
+            <p>«Професійний сервіс і стриманий інтер'єр. Відчувається справжня увага до деталей.»</p>
+            <span>- Денис, стиліст</span>
+          </article>
+          <article class="testimonial-card" id="testimonial-3">
+            <p>«Все чітко: запис, процедура, результат. Руки виглядають ідеально.»</p>
+            <span>- Андрій, підприємець</span>
+          </article>
+        </div>
+        <a class="testimonial-nav testimonial-nav--next" href="#testimonial-3" aria-label="Перейти до останнього відгуку">›</a>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="section-header">
+        <span>Часті запитання</span>
+        <h2>Відповіді на найпоширеніші питання</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Як записатися в «HUMREY»?</summary>
+          <div class="faq-content">
+            <p>Натисніть на кнопку «Записатися», оберіть зручний час і заповніть форму. Ми підтвердимо ваш запис протягом кількох хвилин.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Які послуги ви надаєте?</summary>
+          <div class="faq-content">
+            <p>Чоловічий манікюр, педикюр, SPA-догляд, лікувальні процедури для рук і стоп у стриманому інтер’єрі.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Чи потрібна попередня реєстрація?</summary>
+          <div class="faq-content">
+            <p>Так, ми працюємо за записом, щоб забезпечити комфорт і вчасне обслуговування кожного клієнта.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Які ціни на послуги?</summary>
+          <div class="faq-content">
+            <p>Ціни доступні у блоці «Послуги» на сайті. Якщо потрібна допомога з вибором — напишіть або зателефонуйте.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Чи приймаються кредитні картки?</summary>
+          <div class="faq-content">
+            <p>Так, ми приймаємо всі популярні кредитні та дебетові картки, а також безготівкові платежі.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Чи є подарункові сертифікати?</summary>
+          <div class="faq-content">
+            <p>Так, ми пропонуємо подарункові сертифікати на будь-які послуги — ідеально для подарунка близькій людині.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-header">
+        <span>Контакти</span>
+        <h2>Запишіться на сеанс чоловічого догляду</h2>
+      </div>
+      <div class="contact-grid contact-grid--map">
+        <div class="contact-stack">
+          <div class="contact-card">
+            <p class="contact-label">Адреса</p>
+            <p>вулиця Професора Підвисоцького, 3А, Київ, Україна</p>
+          </div>
+          <div class="contact-card">
+            <p class="contact-label">Телефон</p>
+            <p><a href="tel:+380970870000">+380 97 087 0000</a></p>
+          </div>
+          <div class="contact-card">
+            <p class="contact-label">Viber</p>
+            <p><a class="contact-link contact-link--viber" href="viber://contact?number=%2B380970870000">📱 Написати в Viber</a></p>
+          </div>
+          <div class="contact-card">
+            <p class="contact-label">WhatsApp</p>
+            <p><a class="contact-link contact-link--whatsapp" href="https://api.whatsapp.com/send/?phone=%2B380970870000" target="_blank" rel="noopener noreferrer">💬 Написати в WhatsApp</a></p>
+          </div>
+          <div class="contact-card">
+            <p class="contact-label">Графік</p>
+            <p>Пн-Сб: 10:00-21:00</p>
+          </div>
+        </div>
+        <div class="contact-card contact-card--map">
+          <iframe
+            class="contact-map"
+            src="https://maps.google.com/maps?width=100%25&height=600&q=%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%20%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D0%BE%D1%80%D0%B0%20%D0%9F%D1%96%D0%B4%D0%B2%D0%B8%D1%81%D0%BE%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%2C%203%D0%90%2C%20Kyiv%2C%20Ukraine&ie=UTF8&t=&z=17&iwloc=B&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            aria-label="Карта місцезнаходження HUMREY"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="auth-overlay hidden" id="authModal" aria-hidden="true">
+    <div class="auth-modal">
+      <button type="button" class="auth-close" id="closeAuthModal">×</button>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="loginTab">Вхід</button>
+        <button type="button" class="auth-tab" id="registerTab">Реєстрація</button>
+      </div>
+      <div class="auth-content">
+        <form id="loginForm" class="auth-form">
+          <h3>Увійти</h3>
+          <div class="form-group">
+            <label for="loginUsername">Логін</label>
+            <input class="form-control" type="text" id="loginUsername" name="loginUsername" placeholder="Ваш логін" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Пароль</label>
+            <input class="form-control" type="password" id="loginPassword" name="loginPassword" placeholder="••••••••" required>
+          </div>
+          <button class="button button-primary" type="submit">Увійти</button>
+        </form>
+        <form id="registerForm" class="auth-form hidden">
+          <h3>Реєстрація</h3>
+          <div class="form-group">
+            <label for="registerLogin">Логін</label>
+            <input class="form-control" type="text" id="registerLogin" name="registerLogin" placeholder="Ваш логін" required>
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input class="form-control" type="email" id="registerEmail" name="registerEmail" placeholder="example@mail.com" required>
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Пароль</label>
+            <input class="form-control" type="password" id="registerPassword" name="registerPassword" placeholder="••••••••" required>
+          </div>
+          <div class="form-group">
+            <label for="registerConfirm">Підтвердження пароля</label>
+            <input class="form-control" type="password" id="registerConfirm" name="registerConfirm" placeholder="••••••••" required>
+          </div>
+          <button class="button button-primary" type="submit">Зареєструватися</button>
+        </form>
+      </div>
+      <p class="auth-message" id="authMessage"></p>
+    </div>
+  </div>
+
+  <div class="auth-overlay hidden" id="profileModal" aria-hidden="true">
+    <div class="auth-modal">
+      <button type="button" class="auth-close" id="closeProfileModal">×</button>
+      <h3>Профіль</h3>
+      <p class="profile-summary" id="profileSummary">Тут можна керувати акаунтом та адміністраторами.</p>
+      <div class="profile-actions">
+        <button type="button" class="button button-secondary hidden" id="profileActiveRecords">Активні записи</button>
+        <button type="button" class="button button-secondary hidden" id="profileConfirmSubscriptions">Підтвердження підписок</button>
+        <button type="button" class="button button-secondary hidden" id="profileAddAdminToggle">Додати адміністратора</button>
+        <button type="button" class="button button-danger" id="profileLogout">Вийти</button>
+      </div>
+      <form id="adminAddForm" class="admin-add-form hidden">
+        <div class="form-group">
+          <label for="adminAddEmail">Email зареєстрованого користувача</label>
+          <input class="form-control" type="email" id="adminAddEmail" placeholder="example@mail.com" required>
+          <p class="profile-summary" style="margin-top:0.75rem; color: rgba(255,255,255,0.68); font-size:0.95rem;">Введіть email існуючого користувача, щоб надати йому роль адміністратора.</p>
+        </div>
+        <button type="submit" class="button button-primary">Надати права адміністратора</button>
+      </form>
+      <p class="auth-message" id="profileMessage"></p>
+    </div>
+  </div>
+
+  <div class="auth-overlay hidden" id="subscriptionsModal" aria-hidden="true">
+    <div class="auth-modal">
+      <button type="button" class="auth-close" id="closeSubscriptionsModal">×</button>
+      <h3>Підтвердження підписок</h3>
+      <p>Тут відображаються заявки на оплату підписки. Власник може підтвердити або відхилити заявку.</p>
+      <div class="subscriptions-list" id="subscriptionsList"></div>
+    </div>
+  </div>
+
+  <div class="auth-overlay hidden" id="priceListModal" aria-hidden="true">
+    <div class="auth-modal price-modal">
+      <button type="button" class="auth-close" id="closePriceModal">×</button>
+      <h3>Прайс-лист</h3>
+      <div class="price-card">
+        <div class="price-category">
+          <h3>Manicure + Pedicure</h3>
+          <button type="button" class="price-row price-row-button" data-service="Parallel"><span>Parallel</span><strong>2000 UAH</strong></button>
+        </div>
+        <div class="price-category">
+          <h3>Manicure</h3>
+          <button type="button" class="price-row price-row-button" data-service="Манікюр Standard"><span>Манікюр Standard</span><strong>900 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="Манікюр SPA"><span>Манікюр SPA</span><strong>1400 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="SPA догляд для рук"><span>SPA догляд для рук</span><strong>500 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="Частковий манікюр"><span>Частковий манікюр</span><strong>500 UAH</strong></button>
+        </div>
+        <div class="price-category">
+          <h3>Pedicure</h3>
+          <button type="button" class="price-row price-row-button" data-service="Педикюр Standard"><span>Педикюр Standard</span><strong>1100 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="Педикюр SPA"><span>Педикюр SPA</span><strong>1700 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="SPA догляд для ніг"><span>SPA догляд для ніг</span><strong>600 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="Частковий педикюр"><span>Частковий педикюр</span><strong>600 UAH</strong></button>
+          <button type="button" class="price-row price-row-button" data-service="Педикюр подологічний"><span>Педикюр подологічний</span><strong>1550 UAH</strong></button>
+        </div>
+      </div>
+      <div class="price-detail hidden" id="priceDetailPanel">
+        <h4 id="priceDetailTitle">Оберіть послугу</h4>
+        <p id="priceDetailDescription">Натисніть будь-яку послугу з прайсу, щоб побачити докладний опис.</p>
+        <p class="price-detail-price" id="priceDetailPrice"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="confirm-overlay hidden" id="logoutConfirmModal" aria-hidden="true">
+    <div class="confirm-card">
+      <h2>Ви впевнені?</h2>
+      <p>Ви дійсно хочете вийти з акаунту? Після виходу потрібно буде знову увійти.</p>
+      <div class="confirm-actions">
+        <button type="button" class="button button-outline" id="cancelLogoutConfirm">Скасувати</button>
+        <button type="button" class="button button-danger" id="confirmLogout">Так, вийти</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>HUMREY - чоловічий манікюр та педикюр</span>
+    <span>© 2026</span>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const loginTrigger = document.getElementById('loginTrigger');
+      const registerTrigger = document.getElementById('registerTrigger');
+      const logoutButton = document.getElementById('logoutButton');
+      const userBadge = document.getElementById('userBadge');
+      const authModal = document.getElementById('authModal');
+      const closeAuthModal = document.getElementById('closeAuthModal');
+      const loginTab = document.getElementById('loginTab');
+      const registerTab = document.getElementById('registerTab');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const authMessage = document.getElementById('authMessage');
+      const loginUsername = document.getElementById('loginUsername');
+      const loginPassword = document.getElementById('loginPassword');
+      const registerLogin = document.getElementById('registerLogin');
+      const registerEmail = document.getElementById('registerEmail');
+      const registerPassword = document.getElementById('registerPassword');
+      const registerConfirm = document.getElementById('registerConfirm');
+      const profileModal = document.getElementById('profileModal');
+      const closeProfileButton = document.getElementById('closeProfileModal');
+      const profileSummary = document.getElementById('profileSummary');
+      const profileActiveRecords = document.getElementById('profileActiveRecords');
+      const profileConfirmSubscriptions = document.getElementById('profileConfirmSubscriptions');
+      const profileAddAdminToggle = document.getElementById('profileAddAdminToggle');
+      const profileLogout = document.getElementById('profileLogout');
+      const logoutConfirmModal = document.getElementById('logoutConfirmModal');
+      const cancelLogoutConfirm = document.getElementById('cancelLogoutConfirm');
+      const confirmLogout = document.getElementById('confirmLogout');
+      const adminAddForm = document.getElementById('adminAddForm');
+      const adminAddEmail = document.getElementById('adminAddEmail');
+      const profileMessage = document.getElementById('profileMessage');
+      const subscriptionsModal = document.getElementById('subscriptionsModal');
+      const closeSubscriptionsModal = document.getElementById('closeSubscriptionsModal');
+      const subscriptionsList = document.getElementById('subscriptionsList');
+      const openPriceModalBtn = document.getElementById('openPriceModal');
+      const priceListModal = document.getElementById('priceListModal');
+      const closePriceModal = document.getElementById('closePriceModal');
+      const priceDetailPanel = document.getElementById('priceDetailPanel');
+      const priceDetailTitle = document.getElementById('priceDetailTitle');
+      const priceDetailDescription = document.getElementById('priceDetailDescription');
+      const priceDetailPrice = document.getElementById('priceDetailPrice');
+
+      const PRICE_DETAILS = {
+        'Parallel': { title: 'Parallel', price: '2000 UAH', description: 'Комплексний манікюр і педикюр для чоловіків — догляд за руками й ногами одним сеансом з ретельною обробкою та стильним результатом.' },
+        'Манікюр Standard': { title: 'Манікюр Standard', price: '900 UAH', description: 'Основний чоловічий манікюр з доглядом за нігтями, шкірою рук і кутикулою для акуратного вигляду.' },
+        'Манікюр SPA': { title: 'Манікюр SPA', price: '1400 UAH', description: 'Розслаблюючий манікюр з живильними масками, пілінгом і масажем для шкіри рук.' },
+        'SPA догляд для рук': { title: 'SPA догляд для рук', price: '500 UAH', description: 'Інтенсивний догляд за шкірою рук з живильними і зволожувальними процедурами.' },
+        'Частковий манікюр': { title: 'Частковий манікюр', price: '500 UAH', description: 'Швидкий догляд для підрізання та випрямлення нігтів без повного манікюру.' },
+        'Педикюр Standard': { title: 'Педикюр Standard', price: '1100 UAH', description: 'Базовий чоловічий педикюр з обробкою нігтів, шкіри стоп і зволоженням.' },
+        'Педикюр SPA': { title: 'Педикюр SPA', price: '1700 UAH', description: 'Педикюр з релаксуючими ваннами, масками та закінченням легким масажем стоп.' },
+        'SPA догляд для ніг': { title: 'SPA догляд для ніг', price: '600 UAH', description: 'Комплексний догляд для стоп: зволоження, пом’якшення і заспокійливі процедури.' },
+        'Частковий педикюр': { title: 'Частковий педикюр', price: '600 UAH', description: 'Оперативна обробка нігтів і базовий догляд для стоп без повної процедури.' },
+        'Педикюр подологічний': { title: 'Педикюр подологічний', price: '1550 UAH', description: 'Лікувальний педикюр для догляду за проблемною шкірою стоп та нігтями.' }
+      };
+
+      const closePriceListModal = () => {
+        priceListModal.classList.add('hidden');
+        priceListModal.setAttribute('aria-hidden', 'true');
+      };
+
+      const openPriceListModal = () => {
+        priceListModal.classList.remove('hidden');
+        priceListModal.setAttribute('aria-hidden', 'false');
+        priceDetailPanel.classList.add('hidden');
+      };
+
+      const showServiceInfo = serviceKey => {
+        const service = PRICE_DETAILS[serviceKey];
+        if (!service) return;
+        priceDetailPanel.classList.remove('hidden');
+        priceDetailTitle.textContent = service.title;
+        priceDetailDescription.textContent = service.description;
+        priceDetailPrice.textContent = service.price;
+      };
+
+      const priceDetailButtons = document.querySelectorAll('.price-row-button');
+      priceDetailButtons.forEach(button => {
+        button.addEventListener('click', () => showServiceInfo(button.dataset.service));
+      });
+
+      const storageUsersKey = 'humreyUsers';
+      const storageCurrentUserKey = 'humreyCurrentUser';
+
+      const getUsers = () => {
+        const saved = localStorage.getItem(storageUsersKey);
+        return saved ? JSON.parse(saved) : [];
+      };
+
+      const saveUsers = users => {
+        localStorage.setItem(storageUsersKey, JSON.stringify(users));
+      };
+
+      const getCurrentUserLogin = () => localStorage.getItem(storageCurrentUserKey);
+      const getCurrentUserObj = () => {
+        const currentLogin = getCurrentUserLogin();
+        if (!currentLogin) return null;
+        const users = getUsers();
+        const user = users.find(user => user.login.toLowerCase() === currentLogin.toLowerCase()) || null;
+        if (!user) return null;
+        if (user.login.toLowerCase() === 'ownersite' && !user.roles?.includes('admin')) {
+          user.roles = Array.from(new Set([...(user.roles || ['user']), 'admin']));
+          saveUsers(users);
+        }
+        return user;
+      };
+      const setCurrentUser = login => localStorage.setItem(storageCurrentUserKey, login);
+      const clearCurrentUser = () => localStorage.removeItem(storageCurrentUserKey);
+
+      const isAdmin = user => user?.roles?.includes('admin');
+      const initDefaultAdmin = () => {
+        const users = getUsers();
+        const hasAdmin = users.some(user => user.roles?.includes('admin'));
+        let existingOwner = users.find(user => user.login.toLowerCase() === 'ownersite');
+        if (!users.length) {
+          users.push({ login: 'admin', email: 'admin@humrey.local', password: 'admin', roles: ['admin'] });
+        }
+        if (!existingOwner) {
+          existingOwner = { login: 'OwnerSite', email: 'ownersite@humrey.local', password: '12345678', roles: ['admin'] };
+          users.push(existingOwner);
+        } else {
+          existingOwner.password = '12345678';
+          existingOwner.roles = Array.from(new Set([...(existingOwner.roles || ['user']), 'admin']));
+        }
+        if (!hasAdmin && users.length) {
+          const firstUser = users[0];
+          firstUser.roles = Array.from(new Set([...(firstUser.roles || ['user']), 'admin']));
+        }
+        saveUsers(users);
+      };
+
+      const getPendingOrder = () => {
+        try {
+          return JSON.parse(localStorage.getItem('humrayPendingOrder')) || null;
+        } catch {
+          return null;
+        }
+      };
+
+      const savePendingOrder = order => {
+        localStorage.setItem('humrayPendingOrder', JSON.stringify(order));
+      };
+
+      const saveSubscription = subscription => {
+        localStorage.setItem('humraySubscription', JSON.stringify(subscription));
+      };
+
+      const getSavedSubscription = () => {
+        try {
+          return JSON.parse(localStorage.getItem('humraySubscription')) || null;
+        } catch {
+          return null;
+        }
+      };
+
+      const getSavedCard = () => {
+        try {
+          return JSON.parse(localStorage.getItem('humrayCard')) || null;
+        } catch {
+          return null;
+        }
+      };
+
+      const isSubscriptionExpired = subscription => {
+        if (!subscription || !subscription.expiresAt) return true;
+        const expiresAt = new Date(subscription.expiresAt);
+        return isNaN(expiresAt.getTime()) || expiresAt.getTime() <= Date.now();
+      };
+
+      const calculateExpiryDate = ({ durationMonths = 0, durationDays = 0 } = {}) => {
+        const date = new Date();
+        if (durationDays) {
+          date.setDate(date.getDate() + durationDays);
+        }
+        if (durationMonths) {
+          date.setMonth(date.getMonth() + durationMonths);
+        }
+        return date;
+      };
+
+      const subscriptionDurations = {
+        basic: { durationMonths: 1 },
+        max: { durationMonths: 6 },
+        pro: { durationMonths: 12 }
+      };
+
+      const createSubscriptionFromOrder = order => {
+        if (!order || order.status !== 'confirmed') return null;
+        const existing = getSavedSubscription();
+        if (existing && !isSubscriptionExpired(existing)) return existing;
+        const savedCard = getSavedCard();
+        const duration = subscriptionDurations[order.planKey] || { durationMonths: 1 };
+        const expiresAt = calculateExpiryDate(duration).toISOString();
+        const subscription = {
+          email: savedCard?.email || '',
+          number: savedCard?.number || '',
+          expiry: savedCard?.expiry || '',
+          planName: order.planName || '',
+          durationMonths: duration.durationMonths || 0,
+          durationDays: duration.durationDays || 0,
+          expiresAt,
+          purchasedAt: new Date().toISOString(),
+          status: 'confirmed'
+        };
+        saveSubscription(subscription);
+        return subscription;
+      };
+
+      const showProfileMessage = (message, type = 'error') => {
+        profileMessage.textContent = message;
+        profileMessage.className = 'auth-message ' + type;
+      };
+
+      const renderSubscriptions = () => {
+        const order = getPendingOrder();
+        if (!order) {
+          subscriptionsList.innerHTML = '<div class="subscription-card"><p>Немає активних заявок на підписку.</p></div>';
+          return;
+        }
+        const statusText = order.status === 'pending' ? 'Очікує підтвердження' : order.status === 'confirmed' ? 'Підтверджено' : 'Відхилено';
+        const noteText = order.status === 'pending' ? 'Очікуємо рішення власника.' : order.status === 'confirmed' ? 'Підписка підтверджена.' : 'Платіж відхилено.';
+        const actions = order.status === 'pending'
+          ? '<div class="subscription-actions"><button type="button" class="button button-primary" data-action="confirm">Підтвердити</button><button type="button" class="button button-secondary" data-action="reject">Відхилити</button></div>'
+          : '';
+        subscriptionsList.innerHTML = `
+          <div class="subscription-card">
+            <p><strong>План:</strong> ${order.planName || 'Невідомо'}</p>
+            <p><strong>Сума:</strong> ${order.amount || 'не вказано'}</p>
+            <p><strong>Статус:</strong> ${statusText}</p>
+            <p>${noteText}</p>
+            ${actions}
+          </div>
+        `;
+      };
+
+      const openSubscriptionsModal = () => {
+        subscriptionsModal.classList.remove('hidden');
+        subscriptionsModal.setAttribute('aria-hidden', 'false');
+        renderSubscriptions();
+      };
+
+      const closeSubscriptionsModalFn = () => {
+        subscriptionsModal.classList.add('hidden');
+        subscriptionsModal.setAttribute('aria-hidden', 'true');
+      };
+
+      subscriptionsList.addEventListener('click', event => {
+        const action = event.target.dataset.action;
+        if (!action) return;
+        const order = getPendingOrder();
+        if (!order) return;
+        order.status = action === 'confirm' ? 'confirmed' : 'rejected';
+        order.processedAt = new Date().toISOString();
+        savePendingOrder(order);
+        if (action === 'confirm') {
+          createSubscriptionFromOrder(order);
+        }
+        renderSubscriptions();
+        showProfileMessage(action === 'confirm' ? 'Заявку підтверджено.' : 'Заявку відхилено.', 'success');
+      });
+
+      const openProfileModal = () => {
+        profileModal.classList.remove('hidden');
+        profileModal.setAttribute('aria-hidden', 'false');
+        adminAddForm.classList.add('hidden');
+        adminAddForm.reset();
+        showProfileMessage('');
+        const currentUser = getCurrentUserObj();
+        const users = getUsers();
+        const hasAdmin = users.some(user => user.roles?.includes('admin'));
+        if (!hasAdmin && currentUser) {
+          currentUser.roles = Array.from(new Set([...(currentUser.roles || ['user']), 'admin']));
+          saveUsers(users);
+        }
+        if (currentUser) {
+          profileSummary.textContent = isAdmin(currentUser)
+            ? `Ви увійшли як адміністратор: ${currentUser.login}`
+            : `Ви увійшли як користувач: ${currentUser.login}. Прав доступу адміністратора немає.`;
+          profileActiveRecords.classList.toggle('hidden', !isAdmin(currentUser));
+          profileConfirmSubscriptions.classList.toggle('hidden', !isAdmin(currentUser));
+          profileAddAdminToggle.classList.toggle('hidden', !isAdmin(currentUser));
+        }
+      };
+
+      const closeProfileModal = () => {
+        profileModal.classList.add('hidden');
+        profileModal.setAttribute('aria-hidden', 'true');
+      };
+
+      const showMessage = (message, type = 'error') => {
+        authMessage.textContent = message;
+        authMessage.className = 'auth-message ' + type;
+      };
+
+      const openModal = mode => {
+        authModal.classList.remove('hidden');
+        authModal.setAttribute('aria-hidden', 'false');
+        if (mode === 'register') {
+          loginForm.classList.add('hidden');
+          registerForm.classList.remove('hidden');
+          loginTab.classList.remove('active');
+          registerTab.classList.add('active');
+        } else {
+          loginForm.classList.remove('hidden');
+          registerForm.classList.add('hidden');
+          loginTab.classList.add('active');
+          registerTab.classList.remove('active');
+        }
+        showMessage('');
+      };
+
+      const closeModal = () => {
+        authModal.classList.add('hidden');
+        authModal.setAttribute('aria-hidden', 'true');
+      };
+
+      const updateAuthState = () => {
+        const currentUser = getCurrentUserObj();
+        if (currentUser) {
+          userBadge.textContent = 'Привіт, ' + currentUser.login;
+          userBadge.classList.remove('hidden');
+          logoutButton.classList.remove('hidden');
+          loginTrigger.classList.add('hidden');
+          registerTrigger.classList.add('hidden');
+        } else {
+          userBadge.classList.add('hidden');
+          logoutButton.classList.add('hidden');
+          loginTrigger.classList.remove('hidden');
+          registerTrigger.classList.remove('hidden');
+          adminButton.classList.add('hidden');
+        }
+      };
+
+      loginTrigger.addEventListener('click', () => openModal('login'));
+      registerTrigger.addEventListener('click', () => openModal('register'));
+      closeAuthModal.addEventListener('click', closeModal);
+      closeProfileButton.addEventListener('click', closeProfileModal);
+      authModal.addEventListener('click', event => {
+        if (event.target === authModal) {
+          closeModal();
+        }
+      });
+      profileModal.addEventListener('click', event => {
+        if (event.target === profileModal) {
+          closeProfileModal();
+        }
+      });
+      loginTab.addEventListener('click', () => openModal('login'));
+      registerTab.addEventListener('click', () => openModal('register'));
+      logoutButton.addEventListener('click', () => {
+        clearCurrentUser();
+        updateAuthState();
+        showMessage('Ви вийшли з акаунту.', 'success');
+        setTimeout(() => showMessage(''), 2500);
+      });
+      userBadge.addEventListener('click', openProfileModal);
+      profileActiveRecords.addEventListener('click', () => window.location.href = 'active-records.html');
+      profileConfirmSubscriptions.addEventListener('click', openSubscriptionsModal);
+      profileLogout.addEventListener('click', () => {
+        logoutConfirmModal.classList.remove('hidden');
+        logoutConfirmModal.setAttribute('aria-hidden', 'false');
+      });
+      cancelLogoutConfirm.addEventListener('click', () => {
+        logoutConfirmModal.classList.add('hidden');
+        logoutConfirmModal.setAttribute('aria-hidden', 'true');
+      });
+      confirmLogout.addEventListener('click', () => {
+        clearCurrentUser();
+        updateAuthState();
+        logoutConfirmModal.classList.add('hidden');
+        logoutConfirmModal.setAttribute('aria-hidden', 'true');
+        closeProfileModal();
+      });
+      logoutConfirmModal.addEventListener('click', event => {
+        if (event.target === logoutConfirmModal) {
+          logoutConfirmModal.classList.add('hidden');
+          logoutConfirmModal.setAttribute('aria-hidden', 'true');
+        }
+      });
+      subscriptionsModal.addEventListener('click', event => {
+        if (event.target === subscriptionsModal) {
+          closeSubscriptionsModalFn();
+        }
+      });
+      closeSubscriptionsModal.addEventListener('click', closeSubscriptionsModalFn);
+      priceListModal.addEventListener('click', event => {
+        if (event.target === priceListModal) {
+          closePriceListModal();
+        }
+      });
+      openPriceModalBtn.addEventListener('click', openPriceListModal);
+      closePriceModal.addEventListener('click', closePriceListModal);
+      profileAddAdminToggle.addEventListener('click', () => {
+        adminAddForm.classList.toggle('hidden');
+        showProfileMessage('');
+      });
+      adminAddForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const email = adminAddEmail.value.trim().toLowerCase();
+        if (!email) {
+          showProfileMessage('Введіть email зареєстрованого користувача.');
+          return;
+        }
+        const users = getUsers();
+        const existing = users.find(user => user.email.toLowerCase() === email);
+        if (!existing) {
+          showProfileMessage('Користувача з такою поштою не знайдено.');
+          return;
+        }
+        if (existing.roles?.includes('admin')) {
+          showProfileMessage('Цей користувач уже має права адміністратора.', 'success');
+          return;
+        }
+        existing.roles = Array.from(new Set([...(existing.roles || ['user']), 'admin']));
+        saveUsers(users);
+        showProfileMessage('Права адміністратора надано.', 'success');
+        adminAddForm.reset();
+      });
+
+      initDefaultAdmin();
+      loginForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const login = loginUsername.value.trim();
+        const password = loginPassword.value.trim();
+        if (!login || !password) {
+          showMessage('Будь ласка, введіть логін і пароль.');
+          return;
+        }
+        const users = getUsers();
+        const user = users.find(item => item.login.toLowerCase() === login.toLowerCase());
+        if (!user || user.password !== password) {
+          showMessage('Невірний логін або пароль.');
+          return;
+        }
+        setCurrentUser(user.login);
+        updateAuthState();
+        closeModal();
+        showMessage('Ви успішно увійшли в акаунт.', 'success');
+      });
+
+      registerForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const login = registerLogin.value.trim();
+        const email = registerEmail.value.trim();
+        const password = registerPassword.value;
+        const confirmPassword = registerConfirm.value;
+
+        if (!login || !email || !password || !confirmPassword) {
+          showMessage('Заповніть усі поля реєстрації.');
+          return;
+        }
+        if (password !== confirmPassword) {
+          showMessage('Паролі не співпадають.');
+          return;
+        }
+
+        const users = getUsers();
+        if (users.some(item => item.login.toLowerCase() === login.toLowerCase())) {
+          showMessage('Такий логін вже існує. Виберіть інший.');
+          return;
+        }
+        if (users.some(item => item.email.toLowerCase() === email.toLowerCase())) {
+          showMessage('Така пошта вже зареєстрована.');
+          return;
+        }
+        const hasAdmin = users.some(item => item.roles?.includes('admin'));
+        const roles = hasAdmin ? ['user'] : ['admin'];
+        users.push({ login, email, password, roles });
+        saveUsers(users);
+        setCurrentUser(login);
+        updateAuthState();
+        closeModal();
+        showMessage('Реєстрація пройшла успішно.', 'success');
+      });
+
+      const initHorizontalSlider = ({ sliderSelector, itemSelector, prevSelector, nextSelector }) => {
+        const slider = document.querySelector(sliderSelector);
+        const items = Array.from(document.querySelectorAll(itemSelector));
+        const prevArrow = document.querySelector(prevSelector);
+        const nextArrow = document.querySelector(nextSelector);
+        if (!slider || items.length === 0 || !prevArrow || !nextArrow) return;
+
+        let currentIndex = 0;
+
+        const updateArrowTargets = index => {
+          currentIndex = (index + items.length) % items.length;
+          prevArrow.href = `#${items[(currentIndex + items.length - 1) % items.length].id}`;
+          nextArrow.href = `#${items[(currentIndex + 1) % items.length].id}`;
+        };
+
+        const scrollToIndex = index => {
+          const nextIndex = (index + items.length) % items.length;
+          const target = items[nextIndex];
+          if (!target) return;
+          const offset = target.offsetLeft - ((slider.clientWidth - target.clientWidth) / 2);
+          slider.scrollTo({ left: offset, behavior: 'smooth' });
+          updateArrowTargets(nextIndex);
+        };
+
+        prevArrow.addEventListener('click', event => {
+          event.preventDefault();
+          scrollToIndex(currentIndex - 1);
+        });
+
+        nextArrow.addEventListener('click', event => {
+          event.preventDefault();
+          scrollToIndex(currentIndex + 1);
+        });
+
+        slider.addEventListener('wheel', event => {
+          if (event.deltaY === 0 && event.deltaX === 0) return;
+          event.preventDefault();
+          slider.scrollBy({ left: event.deltaY || event.deltaX, behavior: 'smooth' });
+        }, { passive: false });
+
+        slider.addEventListener('scroll', () => {
+          const center = slider.scrollLeft + slider.clientWidth / 2;
+          const nearestIndex = items.reduce((closest, item, index) => {
+            const distance = Math.abs(item.offsetLeft + item.clientWidth / 2 - center);
+            return distance < closest.distance ? { index, distance } : closest;
+          }, { index: currentIndex, distance: Infinity }).index;
+          if (nearestIndex !== currentIndex) updateArrowTargets(nearestIndex);
+        });
+
+        scrollToIndex(0);
+      };
+
+      initHorizontalSlider({
+        sliderSelector: '.gallery-slider',
+        itemSelector: '.gallery-item',
+        prevSelector: '.gallery-nav--prev',
+        nextSelector: '.gallery-nav--next'
+      });
+
+      initHorizontalSlider({
+        sliderSelector: '.testimonial-slider',
+        itemSelector: '.testimonial-card',
+        prevSelector: '.testimonial-nav--prev',
+        nextSelector: '.testimonial-nav--next'
+      });
+
+      updateAuthState();
+    });
+  </script>
+</body>
+</html>
+
+
+

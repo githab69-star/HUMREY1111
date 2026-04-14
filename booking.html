@@ -1,0 +1,922 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Онлайн запис | HUMREY</title>
+  <meta name="description" content="Онлайн запис на преміальний чоловічий манікюр та педикюр у HUMREY.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class='brand' href='index.html#home'>HUMREY</a>
+    <nav class="nav">
+      <a href='index.html#about'>Про салон</a>
+      <a href='index.html#services'>Послуги</a>
+      <a href='index.html#gallery'>Галерея</a>
+      <a href='index.html#contact'>Контакти</a>
+    </nav>
+    <div class="auth-buttons">
+      <button type="button" class='button button-secondary' id="loginTrigger">Вхід</button>
+      <button type="button" class='button button-secondary' id="registerTrigger">Реєстрація</button>
+      <span class="user-badge hidden" id="userBadge"></span>
+      <button type="button" class='button button-secondary hidden' id="logoutButton">Вийти</button>
+      <a class='button button-outline' href='booking.html'>Записатися</a>
+    </div>
+  </header>
+
+  <main class="booking-page">
+    <section class="section booking-intro">
+      <div class="section-header">
+        <span>Онлайн запис</span>
+        <h2>Замовити догляд у стилі HUMREY</h2>
+      </div>
+      <p>Оберіть зручну дату та час, і ми підтвердимо бронювання протягом 15 хвилин. Простий сервіс для вашого стилю і графіка.</p>
+    </section>
+
+    <form class="booking-form" id="bookingForm" action="https://formsubmit.co/588e67f33e83c774d53f42d841258e26" method="POST">
+      <input type="hidden" name="_subject" value="Нова заявка HUMREY">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_autoresponse" value="Дякуємо, ми підтвердимо вашу бронь найближчим часом.">
+      <input type="hidden" name="_captcha" value="false">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Ім'я</label>
+          <input class="form-control" type="text" id="name" name="name" placeholder="Ваше ім'я" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Телефон</label>
+          <input class="form-control" type="tel" id="phone" name="phone" placeholder="+380 99 123 45 67" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="service">Послуга</label>
+          <select class="form-control" id="service" name="service" required>
+            <option value="">Оберіть послугу</option>
+            <option>Parallel (Manicure + Pedicure)</option>
+            <option>Манікюр Standard</option>
+            <option>Манікюр SPA</option>
+            <option>SPA догляд для рук</option>
+            <option>Частковий манікюр</option>
+            <option>Педикюр Standard</option>
+            <option>Педикюр SPA</option>
+            <option>SPA догляд для ніг</option>
+            <option>Частковий педикюр</option>
+            <option>Педикюр подологічний</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="payment">Оплата</label>
+          <select class="form-control" id="payment" name="payment" required>
+            <option value="">Оберіть спосіб</option>
+            <option value="cash">Готівка</option>
+            <option value="card">Картка</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Майстер</label>
+          <div class="master-select">
+            <button type="button" class="button button-outline" id="selectMasterButton">Оберіть майстра</button>
+            <span class="selected-master" id="selectedMasterLabel">Не обрано</span>
+          </div>
+          <input type="hidden" id="masterInput" name="master" value="">
+        </div>
+        <div class="date-time-group">
+          <div class="form-group">
+            <label for="date">Дата</label>
+            <input class="form-control" type="date" id="date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="time">Час</label>
+            <select class="form-control" id="time" name="time" required>
+              <option value="">Оберіть час</option>
+              <option>10:00</option>
+              <option>11:00</option>
+              <option>12:00</option>
+              <option>13:00</option>
+              <option>14:00</option>
+              <option>15:00</option>
+              <option>16:00</option>
+              <option>17:00</option>
+              <option>18:00</option>
+              <option>19:00</option>
+              <option>20:00</option>
+              <option>21:00</option>
+            </select>
+            <div class="slot-note">Оберіть дату та час для бронювання.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Коментар</label>
+        <textarea class="form-control" id="notes" name="notes" placeholder="Додаткові побажання або питання"></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="button button-primary" type="submit">Надіслати запит</button>
+        <span class="form-notice" id="formNotice"></span>
+      </div>
+      <div class="form-success-message hidden" id="formSuccessMessage">Дякуємо! Ваша заявка отримана. Наші майстри готуються зустріти вас та підтвердять час найближчим часом.</div>
+    </form>
+  </main>
+
+  <div class="auth-overlay hidden" id="masterModal">
+    <div class="auth-modal">
+      <button type="button" class="auth-close" id="closeMasterModal">×</button>
+      <h3>Оберіть майстра</h3>
+      <div class="master-options">
+        <button type="button" class="button button-secondary master-option" data-master="Марина">
+          <span class="master-avatar"><img src="images/MarinaMaster.png" alt="Марина"></span>
+          <span>Марина</span>
+        </button>
+        <button type="button" class="button button-secondary master-option" data-master="Ольга">
+          <span class="master-avatar"><img src="images/olgamaster.png" alt="Ольга"></span>
+          <span>Ольга</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-overlay hidden" id="authModal" aria-hidden="true">
+    <div class="auth-modal">
+      <button type="button" class="auth-close" id="closeAuthModal">×</button>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="loginTab">Вхід</button>
+        <button type="button" class="auth-tab" id="registerTab">Реєстрація</button>
+      </div>
+      <div class="auth-content">
+        <form id="loginForm" class="auth-form">
+          <h3>Увійти</h3>
+          <div class="form-group">
+            <label for="loginUsername">Логін</label>
+            <input class="form-control" type="text" id="loginUsername" name="loginUsername" placeholder="Ваш логін" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Пароль</label>
+            <input class="form-control" type="password" id="loginPassword" name="loginPassword" placeholder="••••••••" required>
+          </div>
+          <button class="button button-primary" type="submit">Увійти</button>
+        </form>
+        <form id="registerForm" class="auth-form hidden">
+          <h3>Реєстрація</h3>
+          <div class="form-group">
+            <label for="registerLogin">Логін</label>
+            <input class="form-control" type="text" id="registerLogin" name="registerLogin" placeholder="Ваш логін" required>
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input class="form-control" type="email" id="registerEmail" name="registerEmail" placeholder="example@mail.com" required>
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Пароль</label>
+            <input class="form-control" type="password" id="registerPassword" name="registerPassword" placeholder="••••••••" required>
+          </div>
+          <div class="form-group">
+            <label for="registerConfirm">Підтвердження пароля</label>
+            <input class="form-control" type="password" id="registerConfirm" name="registerConfirm" placeholder="••••••••" required>
+          </div>
+          <button class="button button-primary" type="submit">Зареєструватися</button>
+        </form>
+      </div>
+      <p class="auth-message" id="authMessage"></p>
+    </div>
+  </div>
+
+  <div class="auth-overlay hidden" id="profileModal" aria-hidden="true">
+    <div class="auth-modal">
+      <button type="button" class="auth-close" id="closeProfileModal">×</button>
+      <h3>Профіль</h3>
+      <p class="profile-summary" id="profileSummary">Тут можна керувати акаунтом та адміністраторами.</p>
+      <div class="profile-actions">
+        <button type="button" class="button button-secondary hidden" id="profileActiveRecords">Активні записи</button>
+        <button type="button" class="button button-secondary hidden" id="profileConfirmSubscriptions">Підтвердження підписок</button>
+        <button type="button" class="button button-secondary hidden" id="profileAddAdminToggle">Додати адміністратора</button>
+        <button type="button" class="button button-danger" id="profileLogout">Вийти</button>
+      </div>
+      <form id="adminAddForm" class="admin-add-form hidden">
+        <div class="form-group">
+          <label for="adminAddEmail">Email зареєстрованого користувача</label>
+          <input class="form-control" type="email" id="adminAddEmail" placeholder="example@mail.com" required>
+          <p class="profile-summary" style="margin-top:0.75rem; color: rgba(255,255,255,0.68); font-size:0.95rem;">Введіть email зареєстрованого користувача, щоб надати йому роль адміністратора.</p>
+        </div>
+        <button type="submit" class="button button-primary">Надати права адміністратора</button>
+      </form>
+      <p class="auth-message" id="profileMessage"></p>
+    </div>
+  </div>
+
+  <div class="auth-overlay hidden" id="subscriptionsModal" aria-hidden="true">
+    <div class="auth-modal">
+      <button type="button" class="auth-close" id="closeSubscriptionsModal">×</button>
+      <h3>Підтвердження підписок</h3>
+      <p>Тут відображаються заявки на оплату підписки. Власник може підтвердити або відхилити заявку.</p>
+      <div class="subscriptions-list" id="subscriptionsList"></div>
+    </div>
+  </div>
+
+  <div class="confirm-overlay hidden" id="logoutConfirmModal" aria-hidden="true">
+    <div class="confirm-card">
+      <h2>Ви впевнені?</h2>
+      <p>Ви дійсно хочете вийти з акаунту? Після виходу потрібно буде знову увійти.</p>
+      <div class="confirm-actions">
+        <button type="button" class="button button-outline" id="cancelLogoutConfirm">Скасувати</button>
+        <button type="button" class="button button-danger" id="confirmLogout">Так, вийти</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>HUMREY - чоловічий манікюр та педикюр</span>
+    <span>© 2026</span>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const loginTrigger = document.getElementById('loginTrigger');
+      const registerTrigger = document.getElementById('registerTrigger');
+      const logoutButton = document.getElementById('logoutButton');
+      const userBadge = document.getElementById('userBadge');
+      const authModal = document.getElementById('authModal');
+      const closeAuthModal = document.getElementById('closeAuthModal');
+      const loginTab = document.getElementById('loginTab');
+      const registerTab = document.getElementById('registerTab');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const authMessage = document.getElementById('authMessage');
+      const loginUsername = document.getElementById('loginUsername');
+      const loginPassword = document.getElementById('loginPassword');
+      const registerLogin = document.getElementById('registerLogin');
+      const registerEmail = document.getElementById('registerEmail');
+      const registerPassword = document.getElementById('registerPassword');
+      const registerConfirm = document.getElementById('registerConfirm');
+      const profileModal = document.getElementById('profileModal');
+      const closeProfileButton = document.getElementById('closeProfileModal');
+      const profileSummary = document.getElementById('profileSummary');
+      const profileActiveRecords = document.getElementById('profileActiveRecords');
+      const profileConfirmSubscriptions = document.getElementById('profileConfirmSubscriptions');
+      const profileAddAdminToggle = document.getElementById('profileAddAdminToggle');
+      const profileLogout = document.getElementById('profileLogout');
+      const logoutConfirmModal = document.getElementById('logoutConfirmModal');
+      const cancelLogoutConfirm = document.getElementById('cancelLogoutConfirm');
+      const confirmLogout = document.getElementById('confirmLogout');
+      const adminAddForm = document.getElementById('adminAddForm');
+      const adminAddEmail = document.getElementById('adminAddEmail');
+      const profileMessage = document.getElementById('profileMessage');
+      const subscriptionsModal = document.getElementById('subscriptionsModal');
+      const closeSubscriptionsModal = document.getElementById('closeSubscriptionsModal');
+      const subscriptionsList = document.getElementById('subscriptionsList');
+
+      const storageUsersKey = 'humreyUsers';
+      const storageCurrentUserKey = 'humreyCurrentUser';
+
+      const getUsers = () => {
+        const saved = localStorage.getItem(storageUsersKey);
+        return saved ? JSON.parse(saved) : [];
+      };
+
+      const saveUsers = users => {
+        localStorage.setItem(storageUsersKey, JSON.stringify(users));
+      };
+
+      const getCurrentUserLogin = () => localStorage.getItem(storageCurrentUserKey);
+      const getCurrentUserObj = () => {
+        const currentLogin = getCurrentUserLogin();
+        if (!currentLogin) return null;
+        const users = getUsers();
+        const user = users.find(user => user.login.toLowerCase() === currentLogin.toLowerCase()) || null;
+        if (!user) return null;
+        if (user.login.toLowerCase() === 'ownersite' && !user.roles?.includes('admin')) {
+          user.roles = Array.from(new Set([...(user.roles || ['user']), 'admin']));
+          saveUsers(users);
+        }
+        return user;
+      };
+      const setCurrentUser = login => localStorage.setItem(storageCurrentUserKey, login);
+      const clearCurrentUser = () => localStorage.removeItem(storageCurrentUserKey);
+
+      const isAdmin = user => user?.roles?.includes('admin');
+      const initDefaultAdmin = () => {
+        const users = getUsers();
+        const hasAdmin = users.some(user => user.roles?.includes('admin'));
+        let existingOwner = users.find(user => user.login.toLowerCase() === 'ownersite');
+        if (!users.length) {
+          users.push({ login: 'admin', email: 'admin@humrey.local', password: 'admin', roles: ['admin'] });
+        }
+        if (!existingOwner) {
+          existingOwner = { login: 'OwnerSite', email: 'ownersite@humrey.local', password: '12345678', roles: ['admin'] };
+          users.push(existingOwner);
+        } else {
+          existingOwner.password = '12345678';
+          existingOwner.roles = Array.from(new Set([...(existingOwner.roles || ['user']), 'admin']));
+        }
+        if (!hasAdmin && users.length) {
+          const firstUser = users[0];
+          firstUser.roles = Array.from(new Set([...(firstUser.roles || ['user']), 'admin']));
+        }
+        saveUsers(users);
+      };
+
+      const getPendingOrder = () => {
+        try {
+          return JSON.parse(localStorage.getItem('humrayPendingOrder')) || null;
+        } catch {
+          return null;
+        }
+      };
+
+      const savePendingOrder = order => {
+        localStorage.setItem('humrayPendingOrder', JSON.stringify(order));
+      };
+
+      const saveSubscription = subscription => {
+        localStorage.setItem('humraySubscription', JSON.stringify(subscription));
+      };
+
+      const getSavedSubscription = () => {
+        try {
+          return JSON.parse(localStorage.getItem('humraySubscription')) || null;
+        } catch {
+          return null;
+        }
+      };
+
+      const getSavedCard = () => {
+        try {
+          return JSON.parse(localStorage.getItem('humrayCard')) || null;
+        } catch {
+          return null;
+        }
+      };
+
+      const isSubscriptionExpired = subscription => {
+        if (!subscription || !subscription.expiresAt) return true;
+        const expiresAt = new Date(subscription.expiresAt);
+        return isNaN(expiresAt.getTime()) || expiresAt.getTime() <= Date.now();
+      };
+
+      const calculateExpiryDate = ({ durationMonths = 0, durationDays = 0 } = {}) => {
+        const date = new Date();
+        if (durationDays) {
+          date.setDate(date.getDate() + durationDays);
+        }
+        if (durationMonths) {
+          date.setMonth(date.getMonth() + durationMonths);
+        }
+        return date;
+      };
+
+      const subscriptionDurations = {
+        basic: { durationMonths: 1 },
+        max: { durationMonths: 6 },
+        pro: { durationMonths: 12 }
+      };
+
+      const createSubscriptionFromOrder = order => {
+        if (!order || order.status !== 'confirmed') return null;
+        const existing = getSavedSubscription();
+        if (existing && !isSubscriptionExpired(existing)) return existing;
+        const savedCard = getSavedCard();
+        const duration = subscriptionDurations[order.planKey] || { durationMonths: 1 };
+        const expiresAt = calculateExpiryDate(duration).toISOString();
+        const subscription = {
+          email: savedCard?.email || '',
+          number: savedCard?.number || '',
+          expiry: savedCard?.expiry || '',
+          planName: order.planName || '',
+          durationMonths: duration.durationMonths || 0,
+          durationDays: duration.durationDays || 0,
+          expiresAt,
+          purchasedAt: new Date().toISOString(),
+          status: 'confirmed'
+        };
+        saveSubscription(subscription);
+        return subscription;
+      };
+
+      const showProfileMessage = (message, type = 'error') => {
+        profileMessage.textContent = message;
+        profileMessage.className = 'auth-message ' + type;
+      };
+
+      const renderSubscriptions = () => {
+        const order = getPendingOrder();
+        if (!order) {
+          subscriptionsList.innerHTML = '<div class="subscription-card"><p>Немає активних заявок на підписку.</p></div>';
+          return;
+        }
+        const statusText = order.status === 'pending' ? 'Очікує підтвердження' : order.status === 'confirmed' ? 'Підтверджено' : 'Відхилено';
+        const noteText = order.status === 'pending' ? 'Очікуємо рішення власника.' : order.status === 'confirmed' ? 'Підписка підтверджена.' : 'Платіж відхилено.';
+        const actions = order.status === 'pending'
+          ? '<div class="subscription-actions"><button type="button" class="button button-primary" data-action="confirm">Підтвердити</button><button type="button" class="button button-secondary" data-action="reject">Відхилити</button></div>'
+          : '';
+        subscriptionsList.innerHTML = `
+          <div class="subscription-card">
+            <p><strong>План:</strong> ${order.planName || 'Невідомо'}</p>
+            <p><strong>Сума:</strong> ${order.amount || 'не вказано'}</p>
+            <p><strong>Статус:</strong> ${statusText}</p>
+            <p>${noteText}</p>
+            ${actions}
+          </div>
+        `;
+      };
+
+      const openSubscriptionsModal = () => {
+        subscriptionsModal.classList.remove('hidden');
+        subscriptionsModal.setAttribute('aria-hidden', 'false');
+        renderSubscriptions();
+      };
+
+      const closeSubscriptionsModalFn = () => {
+        subscriptionsModal.classList.add('hidden');
+        subscriptionsModal.setAttribute('aria-hidden', 'true');
+      };
+
+      subscriptionsList.addEventListener('click', event => {
+        const action = event.target.dataset.action;
+        if (!action) return;
+        const order = getPendingOrder();
+        if (!order) return;
+        order.status = action === 'confirm' ? 'confirmed' : 'rejected';
+        order.processedAt = new Date().toISOString();
+        savePendingOrder(order);
+        if (action === 'confirm') {
+          createSubscriptionFromOrder(order);
+        }
+        renderSubscriptions();
+        showProfileMessage(action === 'confirm' ? 'Заявку підтверджено.' : 'Заявку відхилено.', 'success');
+      });
+
+      const openProfileModal = () => {
+        profileModal.classList.remove('hidden');
+        profileModal.setAttribute('aria-hidden', 'false');
+        adminAddForm.classList.add('hidden');
+        adminAddForm.reset();
+        showProfileMessage('');
+        const currentUser = getCurrentUserObj();
+        const users = getUsers();
+        const hasAdmin = users.some(user => user.roles?.includes('admin'));
+        if (!hasAdmin && currentUser) {
+          currentUser.roles = Array.from(new Set([...(currentUser.roles || ['user']), 'admin']));
+          saveUsers(users);
+        }
+        if (currentUser) {
+          profileSummary.textContent = isAdmin(currentUser)
+            ? `Ви увійшли як адміністратор: ${currentUser.login}`
+            : `Ви увійшли як користувач: ${currentUser.login}. Прав доступу адміністратора немає.`;
+          profileActiveRecords.classList.toggle('hidden', !isAdmin(currentUser));
+          profileConfirmSubscriptions.classList.toggle('hidden', !isAdmin(currentUser));
+          profileAddAdminToggle.classList.toggle('hidden', !isAdmin(currentUser));
+        }
+      };
+
+      const closeProfileModal = () => {
+        profileModal.classList.add('hidden');
+        profileModal.setAttribute('aria-hidden', 'true');
+      };
+
+      const showMessage = (message, type = 'error') => {
+        authMessage.textContent = message;
+        authMessage.className = 'auth-message ' + type;
+      };
+
+      const openModal = mode => {
+        authModal.classList.remove('hidden');
+        authModal.setAttribute('aria-hidden', 'false');
+        if (mode === 'register') {
+          loginForm.classList.add('hidden');
+          registerForm.classList.remove('hidden');
+          loginTab.classList.remove('active');
+          registerTab.classList.add('active');
+        } else {
+          loginForm.classList.remove('hidden');
+          registerForm.classList.add('hidden');
+          loginTab.classList.add('active');
+          registerTab.classList.remove('active');
+        }
+        showMessage('');
+      };
+
+      const closeModal = () => {
+        authModal.classList.add('hidden');
+        authModal.setAttribute('aria-hidden', 'true');
+      };
+
+      const updateAuthState = () => {
+        const currentUser = getCurrentUserObj();
+        if (currentUser) {
+          userBadge.textContent = 'Привіт, ' + currentUser.login;
+          userBadge.classList.remove('hidden');
+          logoutButton.classList.remove('hidden');
+          loginTrigger.classList.add('hidden');
+          registerTrigger.classList.add('hidden');
+        } else {
+          userBadge.classList.add('hidden');
+          logoutButton.classList.add('hidden');
+          loginTrigger.classList.remove('hidden');
+          registerTrigger.classList.remove('hidden');
+        }
+      };
+
+      loginTrigger.addEventListener('click', () => openModal('login'));
+      registerTrigger.addEventListener('click', () => openModal('register'));
+      closeAuthModal.addEventListener('click', closeModal);
+      closeProfileButton.addEventListener('click', closeProfileModal);
+      authModal.addEventListener('click', event => {
+        if (event.target === authModal) {
+          closeModal();
+        }
+      });
+      profileModal.addEventListener('click', event => {
+        if (event.target === profileModal) {
+          closeProfileModal();
+        }
+      });
+      loginTab.addEventListener('click', () => openModal('login'));
+      registerTab.addEventListener('click', () => openModal('register'));
+      logoutButton.addEventListener('click', () => {
+        clearCurrentUser();
+        updateAuthState();
+        showMessage('Ви вийшли з акаунту.', 'success');
+        setTimeout(() => showMessage(''), 2500);
+      });
+      userBadge.addEventListener('click', openProfileModal);
+      profileActiveRecords.addEventListener('click', () => window.location.href = 'active-records.html');
+      profileConfirmSubscriptions.addEventListener('click', openSubscriptionsModal);
+      profileLogout.addEventListener('click', () => {
+        logoutConfirmModal.classList.remove('hidden');
+        logoutConfirmModal.setAttribute('aria-hidden', 'false');
+      });
+      cancelLogoutConfirm.addEventListener('click', () => {
+        logoutConfirmModal.classList.add('hidden');
+        logoutConfirmModal.setAttribute('aria-hidden', 'true');
+      });
+      confirmLogout.addEventListener('click', () => {
+        clearCurrentUser();
+        updateAuthState();
+        logoutConfirmModal.classList.add('hidden');
+        logoutConfirmModal.setAttribute('aria-hidden', 'true');
+        closeProfileModal();
+      });
+      logoutConfirmModal.addEventListener('click', event => {
+        if (event.target === logoutConfirmModal) {
+          logoutConfirmModal.classList.add('hidden');
+          logoutConfirmModal.setAttribute('aria-hidden', 'true');
+        }
+      });
+      subscriptionsModal.addEventListener('click', event => {
+        if (event.target === subscriptionsModal) {
+          closeSubscriptionsModalFn();
+        }
+      });
+      closeSubscriptionsModal.addEventListener('click', closeSubscriptionsModalFn);
+      profileAddAdminToggle.addEventListener('click', () => {
+        adminAddForm.classList.toggle('hidden');
+        showProfileMessage('');
+      });
+      adminAddForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const email = adminAddEmail.value.trim().toLowerCase();
+        if (!email) {
+          showProfileMessage('Введіть email зареєстрованого користувача.');
+          return;
+        }
+        const users = getUsers();
+        const existing = users.find(user => user.email.toLowerCase() === email);
+        if (!existing) {
+          showProfileMessage('Користувача з такою поштою не знайдено.');
+          return;
+        }
+        if (existing.roles?.includes('admin')) {
+          showProfileMessage('Цей користувач уже має права адміністратора.', 'success');
+          return;
+        }
+        existing.roles = Array.from(new Set([...(existing.roles || ['user']), 'admin']));
+        saveUsers(users);
+        showProfileMessage('Права адміністратора надано.', 'success');
+        adminAddForm.reset();
+      });
+
+      initDefaultAdmin();
+      loginForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const login = loginUsername.value.trim();
+        const password = loginPassword.value.trim();
+        if (!login || !password) {
+          showMessage('Будь ласка, введіть логін і пароль.');
+          return;
+        }
+        const users = getUsers();
+        const user = users.find(item => item.login.toLowerCase() === login.toLowerCase());
+        if (!user || user.password !== password) {
+          showMessage('Невірний логін або пароль.');
+          return;
+        }
+        setCurrentUser(user.login);
+        updateAuthState();
+        closeModal();
+        showMessage('Ви успішно увійшли в акаунт.', 'success');
+      });
+
+      registerForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const login = registerLogin.value.trim();
+        const email = registerEmail.value.trim();
+        const password = registerPassword.value;
+        const confirmPassword = registerConfirm.value;
+
+        if (!login || !email || !password || !confirmPassword) {
+          showMessage('Заповніть усі поля реєстрації.');
+          return;
+        }
+        if (password !== confirmPassword) {
+          showMessage('Паролі не співпадають.');
+          return;
+        }
+
+        const users = getUsers();
+        if (users.some(item => item.login.toLowerCase() === login.toLowerCase())) {
+          showMessage('Такий логін вже існує. Виберіть інший.');
+          return;
+        }
+        if (users.some(item => item.email.toLowerCase() === email.toLowerCase())) {
+          showMessage('Така пошта вже зареєстрована.');
+          return;
+        }
+        const hasAdmin = users.some(item => item.roles?.includes('admin'));
+        const roles = hasAdmin ? ['user'] : ['admin'];
+        users.push({ login, email, password, roles });
+        saveUsers(users);
+        setCurrentUser(login);
+        updateAuthState();
+        closeModal();
+        showMessage('Реєстрація пройшла успішно.', 'success');
+      });
+
+      updateAuthState();
+    });
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('bookingForm');
+      const successMessage = document.getElementById('formSuccessMessage');
+      const submitButton = form.querySelector('button[type="submit"]');
+      const notice = document.getElementById('formNotice');
+      const dateInput = document.getElementById('date');
+      const timeSelect = document.getElementById('time');
+      const slotNote = document.querySelector('.slot-note');
+      const availableTimes = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+      const storageKey = 'humreyBookings';
+
+      const getStoredBookings = () => {
+        try {
+          return JSON.parse(localStorage.getItem(storageKey) || '[]');
+        } catch {
+          return [];
+        }
+      };
+
+      const saveBooking = booking => {
+        const bookings = getStoredBookings();
+        bookings.push(booking);
+        localStorage.setItem(storageKey, JSON.stringify(bookings));
+      };
+
+      const saveBookedSlot = (date, time) => {
+        const bookings = getStoredBookings();
+        bookings.push({ date, time });
+        localStorage.setItem(storageKey, JSON.stringify(bookings));
+      };
+
+      const PARALLEL_SERVICE = 'Parallel (Manicure + Pedicure)';
+
+      const servicePrices = {
+        'Parallel (Manicure + Pedicure)': 2200,
+        'Манікюр Standard': 850,
+        'Манікюр SPA': 1200,
+        'SPA догляд для рук': 900,
+        'Частковий манікюр': 650,
+        'Педикюр Standard': 1100,
+        'Педикюр SPA': 1400,
+        'SPA догляд для ніг': 1150,
+        'Частковий педикюр': 700,
+        'Педикюр подологічний': 1300
+      };
+
+      const getServicePrice = service => servicePrices[service] || 0;
+
+      const saveSalonRecord = booking => {
+        const salonRecordsKey = 'salonRecords';
+        const savedRecords = JSON.parse(localStorage.getItem(salonRecordsKey) || '[]');
+        const createRecord = (master) => ({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          client: booking.name,
+          phone: booking.phone,
+          master,
+          service: booking.service,
+          price: getServicePrice(booking.service),
+          payment: booking.payment,
+          date: booking.date,
+          time: booking.time,
+          duration: booking.duration || '',
+          status: 'Записано'
+        });
+
+        if (booking.service === PARALLEL_SERVICE) {
+          savedRecords.push(createRecord('Ольга'));
+          savedRecords.push(createRecord('Марина'));
+        } else {
+          savedRecords.push(createRecord(booking.master));
+        }
+
+        localStorage.setItem(salonRecordsKey, JSON.stringify(savedRecords));
+      };
+
+      const getBookedSlots = () => {
+        const bookingSlots = getStoredBookings().map(booking => ({ date: booking.date, time: booking.time }));
+        const salonRecords = JSON.parse(localStorage.getItem('salonRecords') || '[]');
+        const recordSlots = salonRecords.map(record => ({ date: record.date, time: record.time }));
+        return [...bookingSlots, ...recordSlots];
+      };
+
+      const getAvailableTimes = date => {
+        if (!date) return availableTimes;
+        const booked = getBookedSlots().filter(slot => slot.date === date).map(slot => slot.time);
+        return availableTimes.filter(time => !booked.includes(time));
+      };
+
+      const formatLocalDate = dateInput => {
+        const target = new Date(dateInput);
+        const year = target.getFullYear();
+        const month = String(target.getMonth() + 1).padStart(2, '0');
+        const day = String(target.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      };
+
+      const updateTimeOptions = () => {
+        const date = dateInput.value;
+        const dateNow = formatLocalDate(new Date());
+        if (!date) {
+          timeSelect.innerHTML = '<option value="">Оберіть час</option>';
+          slotNote.textContent = 'Оберіть дату та час для бронювання.';
+          timeSelect.disabled = true;
+          return;
+        }
+
+        if (date < dateNow) {
+          slotNote.textContent = 'Оберіть дату не раніше сьогоднішнього дня.';
+          timeSelect.innerHTML = '<option value="">Немає вільних слотів</option>';
+          timeSelect.disabled = true;
+          return;
+        }
+
+        const available = getAvailableTimes(date);
+        if (available.length === 0) {
+          slotNote.textContent = 'На цю дату всі часи зайняті. Будь ласка, оберіть інший день.';
+          timeSelect.innerHTML = '<option value="">Усі слоти зайняті</option>';
+          timeSelect.disabled = true;
+          return;
+        }
+
+        timeSelect.disabled = false;
+        timeSelect.innerHTML = '<option value="">Оберіть час</option>';
+        available.forEach(time => {
+          const option = document.createElement('option');
+          option.value = time;
+          option.textContent = time;
+          timeSelect.appendChild(option);
+        });
+        slotNote.textContent = 'Доступні часи: ' + available.join(', ') + '.';
+      };
+
+      const showSuccess = () => {
+        successMessage.classList.remove('hidden');
+        submitButton.disabled = true;
+        submitButton.textContent = 'Надіслано';
+        notice.style.opacity = '0';
+        form.classList.add('submitted');
+      };
+
+      const showError = message => {
+        notice.textContent = message;
+        notice.style.opacity = '1';
+        submitButton.disabled = false;
+        submitButton.textContent = 'Надіслати запит';
+      };
+
+      const finalizeBooking = bookingData => {
+        saveBookedSlot(bookingData.date, bookingData.time);
+        saveBooking(bookingData);
+        saveSalonRecord(bookingData);
+        updateTimeOptions();
+        showSuccess();
+      };
+
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+      }
+
+      const selectMasterButton = document.getElementById('selectMasterButton');
+      const masterModal = document.getElementById('masterModal');
+      const closeMasterModal = document.getElementById('closeMasterModal');
+      const masterInput = document.getElementById('masterInput');
+      const selectedMasterLabel = document.getElementById('selectedMasterLabel');
+      const masterOptions = document.querySelectorAll('.master-option');
+
+      const openMasterModal = () => {
+        masterModal.classList.remove('hidden');
+      };
+
+      const closeModal = () => {
+        masterModal.classList.add('hidden');
+      };
+
+      const setMaster = (name) => {
+        masterInput.value = name;
+        selectedMasterLabel.textContent = name;
+        closeModal();
+      };
+
+      selectMasterButton.addEventListener('click', openMasterModal);
+      closeMasterModal.addEventListener('click', closeModal);
+      masterModal.addEventListener('click', function(event) {
+        if (event.target === masterModal) {
+          closeModal();
+        }
+      });
+
+      masterOptions.forEach(button => {
+        button.addEventListener('click', function() {
+          setMaster(button.dataset.master);
+        });
+      });
+
+      dateInput.addEventListener('input', updateTimeOptions);
+      dateInput.addEventListener('change', updateTimeOptions);
+      updateTimeOptions();
+
+      form.addEventListener('submit', function(event) {
+        if (!masterInput.value) {
+          showError('Будь ласка, оберіть майстра перед відправкою.');
+          event.preventDefault();
+          return;
+        }
+        event.preventDefault();
+        if (!form.reportValidity()) {
+          return;
+        }
+
+        const date = dateInput.value;
+        const time = timeSelect.value;
+        if (!date || !time) {
+          showError('Будь ласка, оберіть дату та вільний час.');
+          return;
+        }
+
+        if (!getAvailableTimes(date).includes(time)) {
+          showError('Цей час вже зайнятий. Будь ласка, оберіть інший слот.');
+          updateTimeOptions();
+          return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Надсилаємо...';
+        notice.style.opacity = '0';
+
+        const formData = new FormData(form);
+        const bookingData = {
+          name: formData.get('name').trim(),
+          phone: formData.get('phone').trim(),
+          service: formData.get('service'),
+          payment: formData.get('payment'),
+          master: formData.get('master'),
+          date: formData.get('date'),
+          time: formData.get('time'),
+          notes: formData.get('notes').trim(),
+          duration: ''
+        };
+
+        fetch(form.action, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData
+        }).then(() => {
+          finalizeBooking(bookingData);
+        }).catch(() => {
+          finalizeBooking(bookingData);
+        });
+      });
+    });
+  </script>
+</body>
+</html></body>
+</html>
+
+
+
